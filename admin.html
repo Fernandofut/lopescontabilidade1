@@ -3,222 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HubContábil - Painel Interno (Equipe)</title>
+    <title>Lopes Contabilidade - Console Interno de Operações</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav class="navbar" style="background-color: #0b1b3d;">
-        <div class="logo">HubContábil <span style="font-size: 12px; background: #28a745; padding: 3px 8px; border-radius: 10px; margin-left: 10px;">PAINEL INTERNO</span></div>
-        <div class="user-info">
-            Contador: <strong>Carlos Silva (Setor Fiscal/Geral)</strong> | 
-            <a href="index.html" style="color: #ff4d4d; margin-left: 10px; text-decoration: none; font-weight: bold;">Sair</a>
+    <nav class="navbar" style="background-color: #051324;">
+        <div class="logo-container">
+            <img src="IMG-20260505-WA0119.jpg" alt="Lopes Logo" class="logo-img" onerror="this.src='https://i.imgur.com/uP7F2oA.jpeg'">
+            <span style="font-size: 12px; background: var(--accent-color); padding: 3px 8px; border-radius: 4px; font-weight: bold; color: white;">CONSOLE ANALÍTICO INTERNO</span>
         </div>
+        <div style="font-size: 14px; color: white;">Operador: <strong>Carlos Silva (Auditor Sênior)</strong> | <a href="index.html" style="color: #ff6b6b; margin-left: 15px; text-decoration: none; font-weight: bold;">Sair do Console</a></div>
     </nav>
 
-    <div class="dashboard-container" style="max-width: 1200px;">
-        
-        <section class="card" style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-            <div>
-                <h3 style="margin: 0;">Gestão da Carteira de Clientes</h3>
-                <p class="subtitle" style="margin: 5px 0 0 0;">Adicione novos clientes para iniciar o processo zero papel.</p>
+    <div class="main-layout">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="menu-item active" onclick="alternarAbaAdmin('painel')">💼 Painel Operacional</li>
+                <li class="menu-item" onclick="alternarAbaAdmin('cadastro')">🏢 Cadastro de Clientes</li>
+                <li class="menu-item" onclick="alternarAbaAdmin('repositorio')">📁 Repositório Digital</li>
+                <li class="menu-item" onclick="alternarAbaAdmin('indicadores')">📊 Indicadores Fiscais</li>
+                <li class="menu-item" onclick="alternarAbaAdmin('config')">⚙️ Configurações Gerais</li>
+            </ul>
+        </aside>
+
+        <main class="content-container" style="max-width: 1300px;">
+            
+            <div id="aba-painel" class="aba-conteudo">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <div>
+                        <h2>Gerenciamento Estratégico de Clientes</h2>
+                        <p style="color: #64748b; font-size: 14px;">Controlar a eliminação do arquivo físico e enviar guias em ambiente digital.</p>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Razão Social / Cliente</th>
+                            <th>Regime Fiscal</th>
+                            <th>Auditoria Digital (Arquivo Morto)</th>
+                            <th>Operação do Sistema</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-empresas-admin">
+                        <tr>
+                            <td><strong>Café & Cia Ltda</strong></td>
+                            <td>Simples Nacional</td>
+                            <td><span class="badge danger">⚠️ 12 Pastas Físicas Restantes</span></td>
+                            <td><button class="btn-primary" style="padding: 8px 14px; font-size: 13px; background-color: var(--success);" onclick="abrirModuloUpload('Café & Cia Ltda')">Subir Arquivo / Publicar PDF</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mecânica Silva Ramos</strong></td>
+                            <td>Simples Nacional</td>
+                            <td><span class="badge warning">⏳ Transição em 50%</span></td>
+                            <td><button class="btn-primary" style="padding: 8px 14px; font-size: 13px; background-color: var(--success);" onclick="abrirModuloUpload('Mecânica Silva Ramos')">Subir Arquivo / Publicar PDF</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <section class="card" id="modulo-envio-arquivos" style="display: none; border-color: var(--success); background-color: #fcfdfc; margin-top: 30px;">
+                    <h3 style="color: var(--success);">📤 Enviar Arquivo Digitalizado para: <span id="empresa-alvo" style="color: var(--primary-color);"></span></h3>
+                    <div class="dropzone" style="background: white; border-color: var(--success); margin-top: 15px;">
+                        <div style="display: flex; gap: 20px; max-width: 700px; margin: 0 auto 20px auto; text-align: left;">
+                            <div class="input-group" style="flex: 1; margin:0;">
+                                <label>Identificação do Documento</label>
+                                <input type="text" id="nome-documento-interno" placeholder="Ex: Guia DAS Simples Nacional - Junho">
+                            </div>
+                            <div class="input-group" style="flex: 1; margin:0;">
+                                <label>Setor Responsável</label>
+                                <select id="setor-interno">
+                                    <option value="Setor Fiscal">Setor Fiscal (Impostos)</option>
+                                    <option value="Setor Contábil">Setor Contábil (Balancetes)</option>
+                                    <option value="Departamento Pessoal">Departamento Pessoal</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p id="upload-status-admin">Clique abaixo para selecionar o arquivo PDF</p>
+                        <div id="prog-bar-container-admin" style="display: none; background: #e2e8f0; height: 8px; border-radius: 4px; width: 70%; margin: 15px auto;">
+                            <div id="prog-bar-admin" style="background: var(--success); width: 0%; height: 100%; border-radius: 4px; transition: width 0.1s;"></div>
+                        </div>
+                        <input type="file" id="file-input-admin" style="display: none;">
+                        <button class="btn-primary" style="background-color: var(--success);" id="btn-trigger-admin">Anexar Documento</button>
+                    </div>
+                </section>
             </div>
-            <button class="btn-primary" style="width: auto; padding: 10px 20px; background-color: #1e3c72;" onclick="abrirFormularioCadastro()">➕ Cadastrar Nova Empresa</button>
-        </section>
 
-        <section class="card" id="cadastro-empresa-box" style="display: none; border: 1px solid #1e3c72;">
-            <h3>🏢 Formulário de Cadastro de Cliente</h3>
-            <p class="subtitle">Insira os dados da empresa para criar a estrutura de pastas digitais no banco de dados.</p>
-            
-            <form id="form-cadastro" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; align-items: end;">
-                <div class="input-group" style="margin: 0;">
-                    <label style="font-weight: bold; font-size: 13px;">Razão Social / Nome Fantasia</label>
-                    <input type="text" id="nova-empresa-nome" required placeholder="Ex: Padaria do Sol Ltda" style="padding: 10px;">
-                </div>
-                <div class="input-group" style="margin: 0;">
-                    <label style="font-weight: bold; font-size: 13px;">CNPJ</label>
-                    <input type="text" id="nova-empresa-cnpj" required placeholder="Ex: 00.000.000/0001-00" style="padding: 10px;">
-                </div>
-                <div class="input-group" style="margin: 0;">
-                    <label style="font-weight: bold; font-size: 13px;">Regime Tributário</label>
-                    <select id="nova-empresa-regime" style="padding: 10px; width: 100%; border-radius: 4px; border: 1px solid #ccc; font-size: 14px; height: 41px;">
-                        <option value="Simples Nacional">Simples Nacional</option>
-                        <option value="Lucro Presumido">Lucro Presumido</option>
-                        <option value="Lucro Real">Lucro Real</option>
-                    </select>
-                </div>
-                <div style="grid-column: span 3; text-align: right; margin-top: 10px;">
-                    <button type="button" class="btn-secondary" style="background-color: #6c757d; margin-right: 10px; margin-top: 0;" onclick="fecharFormularioCadastro()">Cancelar</button>
-                    <button type="submit" class="btn-primary" style="width: auto; padding: 10px 25px; background-color: #28a745;">Salvar Cliente</button>
-                </div>
-            </form>
-        </section>
-
-        <section class="card">
-            <h3>📊 Central de Digitalização e Controle de Clientes</h3>
-            <p class="subtitle">Selecione uma empresa abaixo para enviar documentos digitais ou guias de impostos diretamente para a nuvem.</p>
-            
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Empresa / Cliente</th>
-                        <th>Regime Tributário</th>
-                        <th>Status do Arquivo Morto</th>
-                        <th>Ação de Digitalização</th>
-                    </tr>
-                </thead>
-                <tbody id="tabela-empresas">
-                    <tr>
-                        <td><strong>Café & Cia Ltda</strong></td>
-                        <td>Simples Nacional</td>
-                        <td><span style="color: #d9534f; font-weight: bold;">⚠️ 12 Pastas Físicas pendentes</span></td>
-                        <td><button class="btn-primary" style="padding: 8px 15px; font-size: 13px; width: auto; background-color: #28a745;" onclick="abrirPainelUpload('Café & Cia Ltda', 'Simples Nacional')">Digitalizar / Subir PDF</button></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Mecânica Silva Ramos</strong></td>
-                        <td>Simples Nacional</td>
-                        <td><span style="color: #f0ad4e; font-weight: bold;">⏳ Em andamento (Metade na Nuvem)</span></td>
-                        <td><button class="btn-primary" style="padding: 8px 15px; font-size: 13px; width: auto; background-color: #28a745;" onclick="abrirPainelUpload('Mecânica Silva Ramos', 'Simples Nacional')">Digitalizar / Subir PDF</button></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Restaurante Sabor Local</strong></td>
-                        <td>Lucro Presumido</td>
-                        <td><span style="color: #5cb85c; font-weight: bold;">✓ 100% Digital (Zero Papel)</span></td>
-                        <td><button class="btn-primary" style="padding: 8px 15px; font-size: 13px; width: auto; background-color: #28a745;" onclick="abrirPainelUpload('Restaurante Sabor Local', 'Lucro Presumido')">Digitalizar / Subir PDF</button></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section class="card" id="upload-contador-box" style="display: none; border: 2px solid #28a745; background-color: #fcfdfc;">
-            <h3 style="color: #28a745;">📤 Scanner Digital: Enviando Arquivo para <span id="nome-empresa-selecionada"></span></h3>
-            <p class="subtitle">Defina o destino do PDF para que o sistema organize automaticamente nas pastas em nuvem do Firebase.</p>
-            
-            <div class="dropzone" style="border-color: #28a745; background: white;">
-                <div style="margin-bottom: 25px; text-align: left; max-width: 500px; margin-left: auto; margin-right: auto;">
-                    <label style="display: block; font-weight: bold; margin-bottom: 8px; color: #0b1b3d;">
-                        Em qual pasta digital deseja arquivar este documento?
-                    </label>
-                    <select id="admin-doc-category" style="padding: 12px; width: 100%; border-radius: 4px; border: 1px solid #28a745; font-size: 14px; cursor: pointer;">
-                        <option value="Atos Constitutivos (Contrato Social)">Atos Constitutivos (Contrato Social / CNPJ)</option>
-                        <option value="Guias de Impostos do Mês">Guias de Impostos (DAS, DARF, Parcelamentos)</option>
-                        <option value="Livros Diários e Balancetes">Contabilidade Histórica (Livro Diário / Balancetes)</option>
-                        <option value="Documentos de Funcionários">Departamento Pessoal (Fichas de Registro / Rescisões)</option>
-                        <option value="Extratos e Comprovantes">Setor Financeiro (Extratos Bancários Antigos)</option>
-                    </select>
-                </div>
-
-                <hr style="border: 0; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-                <p id="admin-status" style="font-size: 15px; color: #555;">Clique no botão abaixo para selecionar o PDF digitalizado do computador</p>
-                
-                <div id="admin-progress-container" style="display: none; width: 80%; background: #ddd; margin: 15px auto; border-radius: 10px;">
-                    <div id="admin-progress-bar" style="width: 0%; height: 10px; background: #28a745; border-radius: 10px; transition: width 0.1s;"></div>
-                </div>
-
-                <input type="file" id="admin-file" style="display: none;">
-                <button type="button" class="btn-secondary" style="background-color: #28a745;" id="btn-admin-upload">Selecionar PDF / Documento</button>
+            <div id="aba-cadastro" class="aba-conteudo" style="display: none;">
+                <section class="card accent-border">
+                    <h3>🏢 Cadastrar Nova Empresa na Carteira Lopes</h3>
+                    <p class="subtitle">Insira os dados cadastrais para gerar o ambiente em nuvem da empresa.</p>
+                    <form id="form-add" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="input-group"><label>Razão Social</label><input type="text" id="add-nome" required placeholder="Ex: Logística Brasil S.A."></div>
+                        <div class="input-group"><label>CNPJ</label><input type="text" id="add-cnpj" required placeholder="00.000.000/0001-00"></div>
+                        <div class="input-group" style="grid-column: span 2;">
+                            <label>Tributação</label>
+                            <select id="add-regime"><option value="Simples Nacional">Simples Nacional</option><option value="Lucro Presumido">Lucro Presumido</option><option value="Lucro Real">Lucro Real</option></select>
+                        </div>
+                        <button type="submit" class="btn-accent" style="grid-column: span 2;">Salvar e Estruturar Pastas na Nuvem</button>
+                    </form>
+                </section>
             </div>
-        </section>
+
+            <div id="aba-repositorio" class="aba-conteudo" style="display: none;">
+                <section class="card">
+                    <h3>📁 Arquivo Digital Geral (Nuvem)</h3>
+                    <p class="subtitle">Acesso direto a todas as pastas estruturadas no Firebase Storage.</p>
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        <p>📁 <strong>Café & Cia Ltda</strong> / <span style="color:var(--accent-color)">Setor Fiscal</span> / Guia_DAS_Maio.pdf</p>
+                        <p style="margin-top: 10px;">📁 <strong>Mecânica Silva Ramos</strong> / <span style="color:var(--accent-color)">Contratos</span> / Contrato_Social.pdf</p>
+                    </div>
+                </section>
+            </div>
+
+            <div id="aba-indicadores" class="aba-conteudo" style="display: none;">
+                <section class="card">
+                    <h3>📊 Gráficos de Redução de Papel</h3>
+                    <p class="subtitle">Acompanhamento de metas do escritório de Contabilidade Digital.</p>
+                    <div style="height: 150px; background: #f1f5f9; display:flex; align-items:center; justify-content:center; border-radius:8px; font-weight:bold; color:#475569;">
+                        [ Gráfico Simulado: 84% de economia de papel batido este mês ]
+                    </div>
+                </section>
+            </div>
+
+            <div id="aba-config" class="aba-conteudo" style="display: none;">
+                <section class="card">
+                    <h3>⚙️ Configurações do Sistema</h3>
+                    <p class="subtitle">Gerenciar níveis de acesso da equipe e chaves de criptografia da LGPD.</p>
+                </section>
+            </div>
+
+        </main>
     </div>
 
     <script>
-        // TRAVA DE SEGURANÇA CONTRA VAZAMENTO
-        const sessao = localStorage.getItem("usuarioLogado");
-        if (sessao !== "contador") {
-            alert("Acesso restrito! Apenas a equipe interna tem acesso a esta página.");
-            window.location.href = "index.html";
-        }
+        if (localStorage.getItem("usuarioLogado") !== "contador") { window.location.href = "index.html"; }
 
-        const uploadBox = document.getElementById('upload-contador-box');
-        const nomeEmpresaText = document.getElementById('nome-empresa-selecionada');
-        const adminFileInput = document.getElementById('admin-file');
-        const btnAdminUpload = document.getElementById('btn-admin-upload');
-        const adminStatus = document.getElementById('admin-status');
-        const adminCategory = document.getElementById('admin-doc-category');
-        const progressContainer = document.getElementById('admin-progress-container');
-        const progressBar = document.getElementById('admin-progress-bar');
-        
-        // Elementos do Cadastro
-        const cadastroBox = document.getElementById('cadastro-empresa-box');
-        const formCadastro = document.getElementById('form-cadastro');
-        const tabelaEmpresas = document.getElementById('tabela-empresas');
-
-        // Funções para abrir/fechar formulário de cadastro
-        function abrirFormularioCadastro() {
-            cadastroBox.style.display = 'block';
-        }
-        function fecharFormularioCadastro() {
-            cadastroBox.style.display = 'none';
-            formCadastro.reset();
-        }
-
-        // Lógica de adicionar empresa dinamicamente na tabela
-        formCadastro.addEventListener('submit', (e) => {
-            e.preventDefault();
+        // Lógica de Alternância das Abas (Abas funcionais!)
+        function alternarAbaAdmin(nomeAba) {
+            // Esconde todas as abas
+            document.querySelectorAll('.aba-conteudo').forEach(aba => aba.style.display = 'none');
+            // Remove a classe 'active' de todos os botões do menu
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
             
-            const nome = document.getElementById('nova-empresa-nome').value;
-            const regime = document.getElementById('nova-empresa-regime').value;
+            // Mostra a aba clicada e ativa o botão correspondente
+            document.getElementById(`aba-${nomeAba}`).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
 
-            // Cria uma nova linha na tabela fingindo que salvou no banco
-            const novaLinha = document.createElement('tr');
-            novaLinha.innerHTML = `
-                <td><strong>${nome}</strong></td>
-                <td>${regime}</td>
-                <td><span style="color: #d9534f; font-weight: bold;">⚠️ Nova (Pasta Digital Criada)</span></td>
-                <td><button class="btn-primary" style="padding: 8px 15px; font-size: 13px; width: auto; background-color: #28a745;" onclick="abrirPainelUpload('${nome}', '${regime}')">Digitalizar / Subir PDF</button></td>
-            `;
+        // Envio de Documento Real para o Cliente (via LocalStorage)
+        const boxEnvio = document.getElementById('modulo-envio-arquivos');
+        const empresaAlvoText = document.getElementById('empresa-alvo');
+        const fileInputAdmin = document.getElementById('file-input-admin');
+        const triggerBtnAdmin = document.getElementById('btn-trigger-admin');
+        const statusAdmin = document.getElementById('upload-status-admin');
+        const progContainerAdmin = document.getElementById('prog-bar-container-admin');
+        const progBarAdmin = document.getElementById('prog-bar-admin');
 
-            tabelaEmpresas.appendChild(novaLinha);
-            alert(`✓ Sucesso: Estrutura em nuvem criada para a empresa ${nome}!`);
-            fecharFormularioCadastro();
+        function abrirModuloUpload(nomeEmpresa) {
+            boxEnvio.style.display = "block";
+            empresaAlvoText.innerText = nomeEmpresa;
+            statusAdmin.innerText = `Pronto para carregar arquivo para: ${nomeEmpresa}`;
+        }
+
+        triggerBtnAdmin.addEventListener('click', () => fileInputAdmin.click());
+
+        fileInputAdmin.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            let titulo = document.getElementById('nome-documento-interno').value.trim() || file.name;
+            const setor = document.getElementById('setor-interno').value;
+
+            triggerBtnAdmin.style.display = 'none';
+            progContainerAdmin.style.display = 'block';
+
+            let w = 0;
+            const t = setInterval(() => {
+                if (w >= 100) {
+                    clearInterval(t);
+                    progContainerAdmin.style.display = 'none';
+                    
+                    // Envia para o storage local para a outra aba ler
+                    localStorage.setItem("documentoPublicadoPeloContador", JSON.stringify({ nomeArquivo: titulo, pastaDigital: setor }));
+
+                    statusAdmin.innerHTML = `<span style="color: var(--success); font-weight: bold;">✓ Documento [${titulo}] publicado com sucesso! O cliente já recebeu no painel dele.</span>`;
+                    triggerBtnAdmin.style.display = 'inline-block';
+                    triggerBtnAdmin.innerText = "Publicar Outro";
+                } else {
+                    w += 25;
+                    progBarAdmin.style.width = w + '%';
+                }
+            }, 100);
         });
 
-        // Lógica de Upload do Scanner
-        function abrirPainelUpload(nomeEmpresa, regime) {
-            uploadBox.style.display = 'block';
-            nomeEmpresaText.innerText = `${nomeEmpresa} (${regime})`;
-            adminStatus.innerHTML = `Pronto para escanear. Selecione o documento que será guardado na pasta virtual.`;
-            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-        }
-
-        btnAdminUpload.addEventListener('click', () => adminFileInput.click());
-
-        adminFileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if(!file) return;
-
-            const pastaDestino = adminCategory.value;
-
-            btnAdminUpload.style.display = 'none';
-            adminCategory.disabled = true;
-            progressContainer.style.display = 'block';
-            adminStatus.innerText = `Fazendo upload e destruindo cópia física: ${file.name}...`;
-
-            let width = 0;
-            const interval = setInterval(() => {
-                if(width >= 100) {
-                    clearInterval(interval);
-                    progressContainer.style.display = 'none';
-                    
-                    adminStatus.innerHTML = `
-                        <span style="color: #5cb85c; font-weight: bold; display: block; margin-bottom: 10px; font-size: 16px;">
-                            ✓ Documento migrado com sucesso para o Firebase Storage!
-                        </span>
-                        <div style="background: #eef7ee; padding: 15px; border-radius: 4px; display: inline-block; text-align: left; border: 1px solid #c3e6cb; margin-bottom: 10px; font-size: 14px;">
-                            <strong>Arquivo na Nuvem:</strong> ${file.name}<br>
-                            <strong>Destino Mapeado:</strong> Banco de Dados > ${nomeEmpresaText.innerText} > <span style="color: #28a745; font-weight: bold;">${pastaDestino}</span>
-                        </div>
-                        <p style="font-size: 13px; color: #666; font-weight: bold; color: #c9302c;">⚠️ Esse papel agora pode ser descartado com segurança ou devolvido ao cliente.</p>
-                    `;
-
-                    btnAdminUpload.style.display = 'inline-block';
-                    btnAdminUpload.innerText = "Digitalizar outro documento";
-                    adminCategory.disabled = false;
-                } else {
-                    width += 20;
-                    progressBar.style.width = width + '%';
-                }
-            }, 150);
+        // Formulário de Cadastro adicionando na tabela
+        document.getElementById('form-add').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('add-nome').value;
+            const regime = document.getElementById('add-regime').value;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td><strong>${nome}</strong></td><td>${regime}</td><td><span class="badge success">✓ 100% Digitalizado</span></td><td><button class="btn-primary" style="padding: 8px 14px; font-size: 13px; background-color: var(--success);" onclick="abrirModuloUpload('${nome}')">Subir Arquivo / Publicar PDF</button></td>`;
+            document.getElementById('lista-empresas-admin').appendChild(tr);
+            alert("Empresa vinculada com sucesso!");
+            alternarAbaAdmin('painel');
         });
     </script>
 </body>

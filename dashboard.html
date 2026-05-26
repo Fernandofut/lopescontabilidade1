@@ -3,136 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lopes Contabilidade - Dashboard do Cliente</title>
+    <title>Lopes Contabilidade - Painel do Cliente</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <nav class="navbar">
-        <div class="logo">Lopes Contabilidade</div>
-        <div class="user-info">
-            Empresa: <strong>Café & Cia Ltda (CNPJ: 12.345.678/0001-00)</strong> | 
-            <a href="index.html" style="color: #ff4d4d; margin-left: 10px; text-decoration: none; font-weight: bold;">Sair</a>
+        <div class="logo-container">
+            <img src="IMG-20260505-WA0119.jpg" alt="Lopes Logo" class="logo-img" onerror="this.src='https://i.imgur.com/uP7F2oA.jpeg'">
         </div>
+        <div style="font-size: 14px; color:white;">Empresa: <strong>Café & Cia Ltda</strong> | <a href="index.html" style="color: #ff6b6b; font-weight: bold; text-decoration: none; margin-left: 15px;">Sair</a></div>
     </nav>
 
-    <div class="dashboard-container">
-        <section class="card">
-            <h3>📅 Impostos e Guias do Mês</h3>
-            <p class="subtitle">Área onde o cliente visualiza e baixa as guias enviadas pela nossa equipe.</p>
-            
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Imposto</th>
-                        <th>Vencimento</th>
-                        <th>Valor</th>
-                        <th>Status</th>
-                        <th>Ação</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>DAS - Simples Nacional</td>
-                        <td>20/06/2026</td>
-                        <td>R$ 1.250,00</td>
-                        <td><span style="color: #d9534f; font-weight: bold;">Pendente</span></td>
-                        <td><a href="#" class="btn-download" onclick="alert('Baixando guia PDF...')">Baixar PDF</a></td>
-                    </tr>
-                    <tr>
-                        <td>Pró-Labore / FGTS</td>
-                        <td>07/06/2026</td>
-                        <td>R$ 450,00</td>
-                        <td><span style="color: #5cb85c; font-weight: bold;">Pago</span></td>
-                        <td><a href="#" class="btn-download" style="background-color: #6c757d;" onclick="alert('Abrindo comprovante...')">Ver Recibo</a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+    <div class="main-layout">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="menu-item-client active" onclick="alternarAbaCliente('geral', this)">📊 Visão Geral</li>
+                <li class="menu-item-client" onclick="alternarAbaCliente('impostos', this)">📅 Impostos & Obrigações</li>
+                <li class="menu-item-client" onclick="alternarAbaCliente('suporte', this)">💬 Falar com o Contador</li>
+            </ul>
+        </aside>
 
-        <section class="card">
-            <h3>📂 Digitalização de Documentos (Substituição do Arquivo Físico)</h3>
-            <p class="subtitle">O cliente organiza e anexa os documentos aqui. Eles vão direto para a pasta digital correta da empresa.</p>
-            
-            <div class="dropzone">
-                <div style="margin-bottom: 20px;">
-                    <label for="doc-category" style="display: block; font-weight: bold; margin-bottom: 8px; color: #1e3c72;">
-                        1º Passo: Selecione o tipo de documento:
-                    </label>
-                    <select id="doc-category" style="padding: 10px; width: 280px; border-radius: 4px; border: 1px solid #1e3c72; font-size: 14px; background: white; cursor: pointer;">
-                        <option value="Extratos Bancários">Extrato Bancário</option>
-                        <option value="Notas Fiscais">Nota Fiscal (Entrada/Saída)</option>
-                        <option value="Documentos de Funcionários">DP (Admissão/Férias/Rescisão)</option>
-                        <option value="Contratos e Atos Constitutivos">Contrato Social / Alteração</option>
-                        <option value="Outros">Outros Documentos</option>
-                    </select>
+        <main class="content-container">
+            <div id="aba-cliente-geral" class="aba-cliente-conteudo">
+                <div class="dashboard-grid">
+                    <div>
+                        <section class="card accent-border">
+                            <h3>📥 Documentos Recebidos da Lopes Contabilidade</h3>
+                            <p class="subtitle">Arquivos digitais e relatórios enviados pelo seu contador Carlos Silva.</p>
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>Documento / Relatório</th><th>Setor Emitente</th><th>Ação</th></tr>
+                                </thead>
+                                <tbody id="documentos-recebidos-escritorio">
+                                    <tr id="linha-vazia"><td colspan="3" style="color:#777; text-align: center;">Nenhum documento novo enviado hoje pelo escritório.</td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+
+                        <section class="card">
+                            <h3>📅 Impostos Recorrentes do Mês</h3>
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>Imposto</th><th>Vencimento</th><th>Valor</th><th>Status</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>DAS - Simples Nacional</strong></td><td>20/06/2026</td><td>R$ 1.250,00</td><td><span class="badge danger">Pendente</span></td></tr>
+                                    <tr><td><strong>INSS Folha / Pró-Labore</strong></td><td>07/06/2026</td><td>R$ 450,00</td><td><span class="badge success">Pago</span></td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </div>
+
+                    <section class="card" style="border-left-color: var(--accent-color);">
+                        <h3>📂 Enviar Documentos (Digitalização)</h3>
+                        <p class="subtitle">Suba extratos ou notas para a contabilidade digital.</p>
+                        <div class="dropzone">
+                            <p id="upload-status">Clique abaixo para selecionar o arquivo</p>
+                            <input type="file" id="client-file" style="display: none;">
+                            <button class="btn-primary" style="margin-top:10px;" onclick="document.getElementById('client-file').click()">Selecionar</button>
+                        </div>
+                    </section>
                 </div>
-
-                <hr style="border: 0; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-                <p id="upload-status">2º Passo: Selecione o arquivo para salvar na pasta digital</p>
-                
-                <div id="progress-bar-container" style="display: none; width: 80%; background: #ddd; margin: 15px auto; border-radius: 10px;">
-                    <div id="progress-bar" style="width: 0%; height: 10px; background: #1e3c72; border-radius: 10px; transition: width 0.2s;"></div>
-                </div>
-                
-                <input type="file" id="file-upload" style="display:none;">
-                <button type="button" class="btn-secondary" id="btn-trigger-upload">Selecionar Arquivo da Empresa</button>
             </div>
-        </section>
+
+            <div id="aba-cliente-impostos" class="aba-cliente-conteudo" style="display: none;">
+                <section class="card">
+                    <h3>📅 Histórico de Impostos e Guias Antigas</h3>
+                    <p class="subtitle">Consulte todas as guias e comprovantes de meses anteriores já arquivados.</p>
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0; line-height: 2;">
+                        <p>📄 <strong>Competência 03/2026:</strong> DAS Pago - R$ 1.120,00 (✓ Conciliado)</p>
+                        <p>📄 <strong>Competência 02/2026:</strong> DAS Pago - R$ 1.450,00 (✓ Conciliado)</p>
+                        <p>📄 <strong>Competência 01/2026:</strong> DAS Pago - R$ 980,00 (✓ Conciliado)</p>
+                    </div>
+                </section>
+            </div>
+
+            <div id="aba-cliente-suporte" class="aba-cliente-conteudo" style="display: none;">
+                <section class="card">
+                    <h3>💬 Central de Atendimento Lopes</h3>
+                    <p class="subtitle">Abra chamados ou tire dúvidas diretamente com o setor responsável.</p>
+                    <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                        <button class="btn-primary" style="background-color: #1e3c72;" onclick="alert('Conectando ao Setor Fiscal...')">Setor Fiscal</button>
+                        <button class="btn-primary" style="background-color: #1e3c72;" onclick="alert('Conectando ao Setor Contábil...')">Setor Contábil</button>
+                        <button class="btn-primary" style="background-color: #1e3c72;" onclick="alert('Conectando ao DP...')">Departamento Pessoal</button>
+                    </div>
+                    <textarea placeholder="Digite sua mensagem para o escritório aqui..." style="width: 100%; height: 100px; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1;"></textarea>
+                    <button class="btn-accent" style="margin-top: 10px; width: 100%;" onclick="alert('Mensagem enviada com sucesso!')">Enviar Mensagem ao Contador</button>
+                </section>
+            </div>
+        </main>
     </div>
 
     <script>
-        // TRAVA DE SEGURANÇA CONTRA VAZAMENTO
-        const sessao = localStorage.getItem("usuarioLogado");
-        if (sessao !== "cliente") {
-            alert("Acesso bloqueado! Você precisa se autenticar para ver dados desta empresa.");
-            window.location.href = "index.html";
+        if (localStorage.getItem("usuarioLogado") !== "cliente") { window.location.href = "index.html"; }
+
+        // NOVA FUNÇÃO DE TROCA DE ABAS DO CLIENTE (Segura e sem travamentos)
+        function alternarAbaCliente(nomeAba, elementoClicado) {
+            // 1. Esconde todas as telas de conteúdo do cliente
+            document.querySelectorAll('.aba-cliente-conteudo').forEach(aba => aba.style.display = 'none');
+            
+            // 2. Remove o fundo azul de todas as opções do menu lateral do cliente
+            document.querySelectorAll('.menu-item-client').forEach(item => item.classList.remove('active'));
+            
+            // 3. Mostra a tela correta que foi clicada
+            document.getElementById(`aba-cliente-${nomeAba}`).style.display = 'block';
+            
+            // 4. Ativa visualmente o botão clicado
+            elementoClicado.classList.add('active');
         }
 
-        const fileInput = document.getElementById('file-upload');
-        const triggerBtn = document.getElementById('btn-trigger-upload');
-        const statusText = document.getElementById('upload-status');
-        const progressContainer = document.getElementById('progress-bar-container');
-        const progressBar = document.getElementById('progress-bar');
-        const categorySelect = document.getElementById('doc-category');
+        // Verifica se o admin postou algum documento para mostrar na tabela
+        function checarNovosDocumentos() {
+            const doc = localStorage.getItem("documentoPublicadoPeloContador");
+            if(doc) {
+                const dados = JSON.parse(doc);
+                const tabela = document.getElementById("documentos-recebidos-escritorio");
+                
+                const linhaVazia = document.getElementById("linha-vazia");
+                if(linhaVazia) { linhaVazia.remove(); }
 
-        triggerBtn.addEventListener('click', () => fileInput.click());
-
-        fileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-
-            const categoriaEscolhida = categorySelect.value;
-
-            triggerBtn.style.display = 'none';
-            categorySelect.disabled = true; 
-            progressContainer.style.display = 'block';
-            statusText.innerText = `Enviando de forma segura para a pasta [${categoriaEscolhida}]: ${file.name}...`;
-
-            let width = 0;
-            const interval = setInterval(() => {
-                if (width >= 100) {
-                    clearInterval(interval);
-                    progressContainer.style.display = 'none';
-                    statusText.innerHTML = `
-                        <span style="color: #5cb85c; font-weight: bold; display: block; margin-bottom: 10px; font-size: 16px;">
-                            ✓ Arquivo salvo com sucesso!
-                        </span>
-                        <div style="background: #eef7ee; padding: 15px; border-radius: 4px; display: inline-block; text-align: left; border: 1px solid #c3e6cb; margin-bottom: 10px;">
-                            <strong>Arquivo original:</strong> ${file.name}<br>
-                            <strong>Destino na Nuvem:</strong> Café & Cia > <span style="color: #1e3c72; font-weight: bold;">${categoriaEscolhida}</span>
-                        </div>
-                        <p style="font-size: 13px; color: #666;">Documento armazenado e indexado. A equipe do escritório já foi notificada.</p>
-                    `;
-                    triggerBtn.style.display = 'inline-block';
-                    triggerBtn.innerText = "Enviar outro arquivo";
-                    categorySelect.disabled = false;
-                } else {
-                    width += 10;
-                    progressBar.style.width = width + '%';
-                }
-            }, 150);
-        });
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${dados.nomeArquivo}</strong> <span class="badge warning" style="font-size:10px;">Novo</span></td>
+                    <td>${dados.pastaDigital}</td>
+                    <td>
+                        <button class="btn-primary" style="padding:4px 8px; font-size:11px;" onclick="alert('Baixando PDF...')">Baixar</button>
+                        <button class="btn-accent" style="padding:4px 8px; font-size:11px;" onclick="this.parentElement.innerText='✓ Lido'">Confirmar Leitura</button>
+                    </td>
+                `;
+                tabela.insertBefore(tr, tabela.firstChild);
+            }
+        }
+        
+        checarNovosDocumentos();
     </script>
 </body>
 </html>

@@ -3,61 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lopes Contabilidade - Login Seguro</title>
+    <title>Lopes Contabilidade - Portal de Acesso</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="login-page">
     <div class="login-container">
-        <h2>Lopes contabilidade</h2>
-        <p>Portal Seguro e Criptografado</p>
+        <img src="IMG-20260505-WA0119.jpg" alt="Lopes Contabilidade" class="login-logo" onerror="this.src='https://i.imgur.com/uP7F2oA.jpeg'">
+        <p style="color: #64748b; font-size: 14px; margin-bottom: 25px;">Insira suas credenciais para acessar o ecossistema digital.</p>
         
         <form id="login-form">
             <div class="input-group">
-                <label for="email">E-mail de Acesso</label>
-                <input type="email" id="email" required placeholder="seu@email.com">
+                <label for="email">E-mail Corporativo / Cliente</label>
+                <input type="email" id="email" required placeholder="exemplo@lopes.com">
             </div>
             
             <div class="input-group">
-                <label for="password">Senha</label>
+                <label for="password">Senha de Segurança</label>
                 <input type="password" id="password" required placeholder="••••••••">
             </div>
             
-            <button type="submit" class="btn-primary">Autenticar e Entrar</button>
+            <button type="submit" class="btn-primary" style="width: 100%;">Validar Acesso</button>
         </form>
 
-        <p id="error-message" style="color: #d9534f; font-weight: bold; margin-top: 15px; font-size: 14px; display: none;"></p>
+        <p id="error-message" style="color: var(--danger); font-weight: bold; margin-top: 15px; font-size: 14px; display: none;"></p>
 
-        <div style="margin-top: 25px; padding: 10px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 4px; text-align: left; font-size: 12px; color: #666;">
-            <strong>Acessos de Teste para o Chefe:</strong><br>
-            • Cliente: <code>cliente@cafe.com</code> (Senha: <code>123</code>)<br>
-            • Contador: <code>contador@hub.com</code> (Senha: <code>123</code>)
+        <div style="margin-top: 25px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; text-align: left; font-size: 11px; color: #475569; line-height: 1.5;">
+            <strong>Chaves de Simulação para Apresentação:</strong><br>
+            • <strong>Cliente:</strong> <code>cliente@lopes.com</code> (Senha: <code>123</code>)<br>
+            • <strong>Contador (Funcionário):</strong> <code>contador@lopes.com</code> (Senha: <code>123</code>)
         </div>
     </div>
 
     <script>
-        // Limpa qualquer sessão anterior ao entrar na página de login
         localStorage.removeItem("usuarioLogado");
 
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            
             const email = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
             const errorMsg = document.getElementById('error-message');
 
-            errorMsg.style.display = "none";
-
-            if (email === "cliente@cafe.com" && password === "123") {
+            if (email === "cliente@lopes.com" && password === "123") {
                 localStorage.setItem("usuarioLogado", "cliente");
                 window.location.href = "dashboard.html";
-            } 
-            else if (email === "contador@hub.com" && password === "123") {
+            } else if (email === "contador@lopes.com" && password === "123") {
                 localStorage.setItem("usuarioLogado", "contador");
                 window.location.href = "admin.html";
-            } 
-            else {
+            } else {
                 errorMsg.style.display = "block";
-                errorMsg.innerText = "❌ Acesso Negado! Usuário ou senha incorretos.";
+                errorMsg.innerText = "❌ Usuário ou senha inválidos no sistema.";
             }
         });
     </script>

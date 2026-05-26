@@ -1,3 +1,13 @@
+:root {
+    --primary-color: #0a2240; /* Azul Marinho da Logo */
+    --accent-color: #c59b27;  /* Dourado da Logo */
+    --bg-light: #f9f8f6;      /* Off-white de fundo */
+    --text-dark: #1e293b;
+    --success: #2e7d32;
+    --warning: #f57c00;
+    --danger: #d32f2f;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,114 +16,144 @@
 }
 
 body {
-    background-color: #f4f6f9;
-    color: #333;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
 }
 
+/* Telas de Login */
 .login-page {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    background: linear-gradient(135deg, #0a2240 0%, #11335c 100%);
     padding: 20px;
 }
 
 .login-container {
     background: #ffffff;
     padding: 40px;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
     text-align: center;
+    border-top: 5px solid var(--accent-color);
 }
 
-.login-container h2 {
-    color: #1e3c72;
-    margin-bottom: 10px;
-}
-
-.login-container p {
-    color: #666;
-    margin-bottom: 25px;
-    font-size: 14px;
-}
-
-.input-group {
-    text-align: left;
+.login-logo {
+    max-width: 180px;
     margin-bottom: 20px;
 }
 
-.input-group label {
-    display: block;
-    font-size: 14px;
-    color: #333;
-    margin-bottom: 5px;
-    font-weight: 600;
-}
-
-.input-group input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-}
-
-.btn-primary {
-    background-color: #1e3c72;
-    color: white;
-    border: none;
-    width: 100%;
-    padding: 12px;
-    border-radius: 4px;
-    font-size: 16px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background 0.2s;
-}
-
-.btn-primary:hover {
-    background-color: #162d56;
-}
-
+/* Navbar Global */
 .navbar {
-    background-color: #1e3c72;
+    background-color: var(--primary-color);
     color: white;
-    padding: 15px 30px;
+    padding: 12px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border-bottom: 4px solid var(--accent-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-.logo {
-    font-size: 20px;
-    font-weight: bold;
+.navbar .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-.dashboard-container {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 0 20px;
+.navbar .logo-img {
+    height: 45px;
+    background: white;
+    padding: 4px;
+    border-radius: 4px;
 }
 
+/* Estrutura de Layout do Dashboard */
+.main-layout {
+    display: flex;
+    min-height: calc(100vh - 73px);
+}
+
+.sidebar {
+    width: 280px;
+    background-color: white;
+    border-right: 1px solid #e2e8f0;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+/* Itens de menu transformados em botões reais clicáveis */
+.sidebar-menu li {
+    padding: 14px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+/* Estilo quando passar o mouse e quando estiver ativo */
+.sidebar-menu li:hover {
+    background-color: #f1f5f9;
+    color: var(--primary-color);
+}
+
+.sidebar-menu li.active {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+.content-container {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+/* REGRAS CLV DE EXIBIÇÃO DAS ABAS (O que faltava para destravar) */
+.aba-conteudo, .aba-cliente-conteudo {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Componentes de Cards e Tabelas */
 .card {
     background: white;
     padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
     margin-bottom: 30px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.card.accent-border {
+    border-left-color: var(--accent-color);
 }
 
 .card h3 {
-    color: #1e3c72;
-    margin-bottom: 5px;
+    color: var(--primary-color);
+    font-size: 18px;
+    margin-bottom: 6px;
 }
 
 .subtitle {
-    color: #777;
-    font-size: 14px;
+    color: #64748b;
+    font-size: 13px;
     margin-bottom: 20px;
 }
 
@@ -123,43 +163,121 @@ body {
     margin-top: 10px;
 }
 
-.data-table th, .data-table td {
-    padding: 12px 15px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
-}
-
 .data-table th {
-    background-color: #f8f9fa;
-    color: #555;
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 14px 18px;
+    border-bottom: 2px solid #edf2f7;
+    text-align: left;
 }
 
-.btn-download {
-    background-color: #28a745;
-    color: white;
-    padding: 6px 12px;
-    text-decoration: none;
-    border-radius: 4px;
+.data-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+/* Elementos de Formulários e Botões */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
     font-size: 13px;
-    display: inline-block;
+    color: #334155;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #fff;
+    transition: border 0.2s;
+}
+
+.input-group input:focus, .input-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #11335c;
+    box-shadow: 0 4px 12px rgba(10,34,64,0.2);
+}
+
+.btn-accent {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-accent:hover {
+    background-color: #ab841e;
 }
 
 .dropzone {
-    border: 2px dashed #1e3c72;
+    border: 2px dashed #cbd5e1;
     padding: 40px;
     text-align: center;
-    border-radius: 6px;
-    background-color: #f8f9fa;
-    color: #555;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    transition: all 0.2s;
 }
 
-.btn-secondary {
-    background-color: #1e3c72;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 4px;
-    margin-top: 15px;
-    cursor: pointer;
+/* Badges Dinâmicos */
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
     font-weight: bold;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.badge.danger { background: #fee2e2; color: var(--danger); }
+.badge.success { background: #dcfce7; color: var(--success); }
+.badge.warning { background: #fef3c7; color: var(--warning); }
+
+/* Grid de Dashboards Multicolunas */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+/* Rodapé Técnico */
+.footer-bar {
+    background: white;
+    border-top: 1px solid #e2e8f0;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #64748b;
 }
