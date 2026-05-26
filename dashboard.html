@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lopes Contabilidade - Dashboard do Cliente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Lopes Contabilidade</div>
+        <div class="user-info">
+            Empresa: <strong>Café & Cia Ltda (CNPJ: 12.345.678/0001-00)</strong> | 
+            <a href="index.html" style="color: #ff4d4d; margin-left: 10px; text-decoration: none; font-weight: bold;">Sair</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <section class="card">
+            <h3>📅 Impostos e Guias do Mês</h3>
+            <p class="subtitle">Área onde o cliente visualiza e baixa as guias enviadas pela nossa equipe.</p>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Imposto</th>
+                        <th>Vencimento</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>DAS - Simples Nacional</td>
+                        <td>20/06/2026</td>
+                        <td>R$ 1.250,00</td>
+                        <td><span style="color: #d9534f; font-weight: bold;">Pendente</span></td>
+                        <td><a href="#" class="btn-download" onclick="alert('Baixando guia PDF...')">Baixar PDF</a></td>
+                    </tr>
+                    <tr>
+                        <td>Pró-Labore / FGTS</td>
+                        <td>07/06/2026</td>
+                        <td>R$ 450,00</td>
+                        <td><span style="color: #5cb85c; font-weight: bold;">Pago</span></td>
+                        <td><a href="#" class="btn-download" style="background-color: #6c757d;" onclick="alert('Abrindo comprovante...')">Ver Recibo</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h3>📂 Digitalização de Documentos (Substituição do Arquivo Físico)</h3>
+            <p class="subtitle">O cliente organiza e anexa os documentos aqui. Eles vão direto para a pasta digital correta da empresa.</p>
+            
+            <div class="dropzone">
+                <div style="margin-bottom: 20px;">
+                    <label for="doc-category" style="display: block; font-weight: bold; margin-bottom: 8px; color: #1e3c72;">
+                        1º Passo: Selecione o tipo de documento:
+                    </label>
+                    <select id="doc-category" style="padding: 10px; width: 280px; border-radius: 4px; border: 1px solid #1e3c72; font-size: 14px; background: white; cursor: pointer;">
+                        <option value="Extratos Bancários">Extrato Bancário</option>
+                        <option value="Notas Fiscais">Nota Fiscal (Entrada/Saída)</option>
+                        <option value="Documentos de Funcionários">DP (Admissão/Férias/Rescisão)</option>
+                        <option value="Contratos e Atos Constitutivos">Contrato Social / Alteração</option>
+                        <option value="Outros">Outros Documentos</option>
+                    </select>
+                </div>
+
+                <hr style="border: 0; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+                <p id="upload-status">2º Passo: Selecione o arquivo para salvar na pasta digital</p>
+                
+                <div id="progress-bar-container" style="display: none; width: 80%; background: #ddd; margin: 15px auto; border-radius: 10px;">
+                    <div id="progress-bar" style="width: 0%; height: 10px; background: #1e3c72; border-radius: 10px; transition: width 0.2s;"></div>
+                </div>
+                
+                <input type="file" id="file-upload" style="display:none;">
+                <button type="button" class="btn-secondary" id="btn-trigger-upload">Selecionar Arquivo da Empresa</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // TRAVA DE SEGURANÇA CONTRA VAZAMENTO
+        const sessao = localStorage.getItem("usuarioLogado");
+        if (sessao !== "cliente") {
+            alert("Acesso bloqueado! Você precisa se autenticar para ver dados desta empresa.");
+            window.location.href = "index.html";
+        }
+
+        const fileInput = document.getElementById('file-upload');
+        const triggerBtn = document.getElementById('btn-trigger-upload');
+        const statusText = document.getElementById('upload-status');
+        const progressContainer = document.getElementById('progress-bar-container');
+        const progressBar = document.getElementById('progress-bar');
+        const categorySelect = document.getElementById('doc-category');
+
+        triggerBtn.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const categoriaEscolhida = categorySelect.value;
+
+            triggerBtn.style.display = 'none';
+            categorySelect.disabled = true; 
+            progressContainer.style.display = 'block';
+            statusText.innerText = `Enviando de forma segura para a pasta [${categoriaEscolhida}]: ${file.name}...`;
+
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    progressContainer.style.display = 'none';
+                    statusText.innerHTML = `
+                        <span style="color: #5cb85c; font-weight: bold; display: block; margin-bottom: 10px; font-size: 16px;">
+                            ✓ Arquivo salvo com sucesso!
+                        </span>
+                        <div style="background: #eef7ee; padding: 15px; border-radius: 4px; display: inline-block; text-align: left; border: 1px solid #c3e6cb; margin-bottom: 10px;">
+                            <strong>Arquivo original:</strong> ${file.name}<br>
+                            <strong>Destino na Nuvem:</strong> Café & Cia > <span style="color: #1e3c72; font-weight: bold;">${categoriaEscolhida}</span>
+                        </div>
+                        <p style="font-size: 13px; color: #666;">Documento armazenado e indexado. A equipe do escritório já foi notificada.</p>
+                    `;
+                    triggerBtn.style.display = 'inline-block';
+                    triggerBtn.innerText = "Enviar outro arquivo";
+                    categorySelect.disabled = false;
+                } else {
+                    width += 10;
+                    progressBar.style.width = width + '%';
+                }
+            }, 150);
+        });
+    </script>
+</body>
+</html>
